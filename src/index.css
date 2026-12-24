@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  /* Refined Editorial Palette: warm off-white canvas, deep charcoal ink, restrained mineral-forest accent */
+  --color-canvas: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-stone: #f0eee9;
+  --color-border-subtle: #e4e1d9;
+  --color-border-strong: #cbc6ba;
+
+  --color-ink: #121211;
+  --color-ink-secondary: #4a4944;
+  --color-ink-muted: #68665f;
+
+  --color-accent: #1b4d3e;
+  --color-accent-hover: #143b2f;
+  --color-accent-soft: #e7f0eb;
+  --color-accent-line: #b4cec2;
+  --color-accent-on-dark: #8ec7b0;
+
+  /* Brand-Matched OFL Pairing:
+     Outfit (clean rounded-geometric display echoing the Automation Normie logo)
+     + DM Sans (refined readable prose, UI & tabular numerals) */
+  --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-serif: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-newake: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-eight: "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  line-height: 1.58;
+}
+
+::selection {
+  background-color: #1b4d3e;
+  color: #ffffff;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: from-font;
+  }
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-mono-tech {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.font-newake {
+  font-family: var(--font-newake);
+}
+
+.font-eight {
+  font-family: var(--font-eight);
+}
+
+/* Subtle architectural vertical framing rails */
+.editorial-rails {
+  position: relative;
+}
+
+@media (min-width: 1180px) {
+  .editorial-rails::before,
+  .editorial-rails::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgba(20, 20, 19, 0.055);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .editorial-rails::before {
+    left: max(24px, calc((100% - 1180px) / 2));
+  }
+  .editorial-rails::after {
+    right: max(24px, calc((100% - 1180px) / 2));
+  }
+}
+
+/* Accessible high-contrast focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Logo seamless integration on light and dark backgrounds */
+.brand-logo-light {
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.26);
+}
+
+.brand-logo-dark {
+  filter: invert(1) brightness(1.05) contrast(1.26);
+  mix-blend-mode: screen;
+}
+
+/* Subtle dot-grid ONLY for the authentic n8n-style workflow canvas */
+.canvas-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Delicate live waveform bar pulse */
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: wave-pulse 1.5s ease-in-out infinite;
+}
+
+/* Rotating hero italic accent word animation */
+@keyframes phrase-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.phrase-swap {
+  display: inline-block;
+  animation: phrase-in 0.55s var(--ease-editorial) both;
+}
+
+/* LogoLoop marquee keyframes */
+@keyframes logo-loop-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-loop-track {
+  display: flex;
+  width: max-content;
+  animation: logo-loop-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.logo-loop-container:hover .logo-loop-track,
+.logo-loop-container:focus-within .logo-loop-track {
+  animation-play-state: paused;
+}
+
+/* Subtle SVG flow dash animation */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-flow-line {
+  stroke-dasharray: 7 7;
+  animation: dash-flow 2.4s linear infinite;
+}
+
+/* Accordion smooth height transition via CSS grid */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-editorial);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Taste Skill UI Showcase animations (pearl voice orb, waveform, typing dots) */
+@keyframes ts-pearl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ts-voice-orb {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.96) 0%,
+    #e7f0eb 62%,
+    #bfd3c8 100%
+  );
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 0 0 5.5px rgba(27, 77, 62, 0.72),
+    0 0 0 12px rgba(27, 77, 62, 0.08),
+    inset 0 -8px 18px -6px rgba(27, 77, 62, 0.25);
+  transition: box-shadow 360ms var(--ease-editorial);
+}
+
+.ts-voice-orb::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 62%, rgba(27, 77, 62, 0.56) 0, transparent 36%),
+    radial-gradient(circle at 72% 34%, rgba(18, 18, 17, 0.34) 0, transparent 32%),
+    radial-gradient(circle at 60% 78%, rgba(27, 77, 62, 0.3) 0, transparent 28%),
+    conic-gradient(
+      from 40deg,
+      transparent 0 18%,
+      rgba(27, 77, 62, 0.24) 30%,
+      transparent 48%,
+      rgba(18, 18, 17, 0.14) 72%,
+      transparent 88%
+    );
+  filter: blur(7px);
+  animation: ts-pearl-spin 16s linear infinite;
+}
+
+.ts-voice-orb.is-paused::before {
+  animation-play-state: paused;
+}
+
+.ts-voice-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 40%, #fff 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 64% 58%, #fff 0 0.9px, transparent 1.8px),
+    radial-gradient(circle at 74% 32%, #fff 0 0.7px, transparent 1.5px),
+    radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.92) 0, rgba(255, 255, 255, 0.25) 22%, transparent 44%);
+}
+
+@keyframes ts-voice-bar {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1.12); }
+}
+
+.ts-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 9999px;
+  background: #1b4d3e;
+  transform-origin: center;
+  animation: ts-voice-bar 820ms var(--ease-editorial) infinite alternate;
+}
+
+.ts-wave.is-paused i {
+  animation-play-state: paused;
+  opacity: 0.4;
+}
+
+.ts-wave i:nth-child(3n) { animation-duration: 640ms; }
+.ts-wave i:nth-child(3n + 1) { animation-duration: 1040ms; }
+.ts-wave i:nth-child(4n) { animation-delay: -300ms; }
+.ts-wave i:nth-child(5n) { animation-delay: -560ms; }
+
+@keyframes ts-chat-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.ts-typing i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-ink-muted);
+  animation: ts-chat-dot 900ms ease-in-out infinite;
+}
+.ts-typing i:nth-child(2) { animation-delay: 150ms; }
+.ts-typing i:nth-child(3) { animation-delay: 300ms; }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop-track,
+  .svg-flow-line,
+  .voice-bar,
+  .phrase-swap,
+  .ts-voice-orb::before,
+  .ts-wave i,
+  .ts-typing i {
+    animation: none !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

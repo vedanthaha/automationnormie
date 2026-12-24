@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.taste-skill/
+.impeccable/
+debug.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
