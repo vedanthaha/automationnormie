@@ -31,6 +31,7 @@ const defaultSections = [
   {
     title: 'Agency',
     links: [
+      { name: 'Blog & Guides', href: '/blog' },
       { name: 'FAQ', href: '#faq' },
       { name: 'Book a Discovery Call', href: '#contact' },
       { name: 'Request Quotation', href: '#pricing' },

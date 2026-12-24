@@ -1,0 +1,21 @@
+{
+  "name": "Automation Normie",
+  "short_name": "Automation Normie",
+  "description": "AI automation agency building WhatsApp AI agents, voice calling workflows, multi-agent systems, CRM automation, and custom websites.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#121211",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

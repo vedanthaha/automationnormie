@@ -63,8 +63,8 @@ export const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Workflow', href: '#workflow-demo' },
   { label: 'Industries', href: '#industries' },
-  { label: 'Process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
+  { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '#faq' },
 ];
 

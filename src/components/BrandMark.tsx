@@ -11,21 +11,18 @@ interface BrandMarkProps {
 export function BrandMark({ variant = 'light', className = '' }: BrandMarkProps) {
   return (
     <span
-      className={`inline-flex items-center justify-center overflow-hidden select-none ${className}`}
-      style={{ height: '32px', width: '210px' }}
+      className={`inline-flex items-center select-none ${className}`}
+      style={{ height: '30px' }}
     >
       <img
-        src="/logo-automation-normie.jpg"
+        src="/logo-automation-normie.webp"
         alt="Automation Normie"
-        width={1536}
-        height={1152}
-        className={`block max-w-none shrink-0 ${
+        width={800}
+        height={121}
+        decoding="async"
+        className={`block h-[26px] w-auto shrink-0 ${
           variant === 'dark' ? 'brand-logo-dark' : 'brand-logo-light'
         }`}
-        style={{
-          width: '232px',
-          height: 'auto',
-        }}
       />
     </span>
   );
